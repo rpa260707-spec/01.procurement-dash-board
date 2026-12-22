@@ -293,7 +293,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-2">
                 <!-- 업무포털 복귀 -->
                 <a href="https://fiti-procurement-portal.vercel.app/" title="전략구매팀 업무포털로 이동"
                    class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-lg transition-colors whitespace-nowrap">
@@ -302,41 +302,41 @@
                 <!-- 팀별 매출 대비 구매 — 별도 페이지 bi.html (11-30) -->
                 <a href="bi.html" title="BI 팀별 매출과 구매를 맞춰 봅니다"
                    class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-lg transition-colors whitespace-nowrap">
-                    <i class="fa-solid fa-chart-column text-xs"></i><span class="hidden sm:inline">팀별 매출 대비 구매</span>
+                    <i class="fa-solid fa-chart-column text-xs"></i><span class="hidden lg:inline">팀별 매출</span>
                 </a>
                 <!-- File Upload Button -->
                 <div class="file-upload-wrapper">
                     <button class="bg-emerald-600 hover:bg-emerald-500 text-white px-2 sm:px-4 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-emerald-500 flex items-center gap-1 sm:gap-2 shadow-sm font-bold min-h-10 whitespace-nowrap">
-                        <i class="fa-solid fa-file-csv"></i> <span class="hidden sm:inline">엑셀 불러오기</span>
+                        <i class="fa-solid fa-file-csv"></i> <span class="hidden sm:inline">올리기</span>
                     </button>
                     <input type="file" id="csvFileInput" accept=".csv, .xlsx, .xls" />
                 </div>
 
                 <!-- Clear Data Button -->
                 <button onclick="clearSavedData()" class="bg-rose-600 hover:bg-rose-500 text-white px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-rose-500 flex items-center gap-1 sm:gap-2 font-bold shadow-sm min-h-10 whitespace-nowrap" title="저장된 데이터 삭제">
-                    <i class="fa-solid fa-trash-can"></i> <span class="hidden sm:inline">전체 초기화</span>
+                    <i class="fa-solid fa-trash-can"></i> <span class="hidden lg:inline">초기화</span>
                 </button>
 
                 <!-- 올려 둔 데이터를 그대로 내려받기 -->
                 <button onclick="downloadAllExcel()" class="bg-sky-600 hover:bg-sky-500 text-white px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-sky-500 flex items-center gap-1 sm:gap-2 font-bold shadow-sm min-h-10 whitespace-nowrap" title="서버에 저장된 구매현황 전체를 엑셀로 내려받습니다 (필터와 무관)">
-                    <i class="fa-solid fa-file-arrow-down"></i> <span class="hidden sm:inline">엑셀 내려받기</span>
+                    <i class="fa-solid fa-file-arrow-down"></i> <span class="hidden sm:inline">내려받기</span>
                 </button>
 
-                  <div class="hidden md:flex text-slate-400 text-xs sm:text-sm font-medium border-l border-slate-600 pl-3 ml-2 items-center gap-1 flex-col items-start">
+                  <div class="hidden lg:flex text-slate-400 text-xs font-medium border-l border-slate-600 pl-3 pr-2 flex-col items-start leading-tight whitespace-nowrap max-w-[170px] overflow-hidden">
                     <div class="flex items-center gap-1">
                         <i class="fa-regular fa-clock"></i>
                         <span id="data-status">데이터 없음</span>
                     </div>
-                    <span id="data-upload-info" class="text-slate-500 text-xs"></span>
+                    <span id="data-upload-info" class="text-slate-500 text-[11px] truncate max-w-[150px]"></span>
                 </div>
                <button onclick="toggleAllSections()" id="collapseAllBtn" class="bg-slate-700 hover:bg-slate-600 text-white px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-slate-600 flex items-center gap-1 sm:gap-2 min-h-10 whitespace-nowrap" title="전체 섹션 접기/펼치기">
-                    <i class="fa-solid fa-angles-up" id="collapseAllIcon"></i> <span class="hidden sm:inline">전체접기</span>
+                    <i class="fa-solid fa-angles-up" id="collapseAllIcon"></i> <span class="hidden xl:inline">전체접기</span>
                 </button>
                 <button onclick="printDashboard()" class="bg-slate-700 hover:bg-slate-600 text-white px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-slate-600 flex items-center gap-1 sm:gap-2 min-h-10 whitespace-nowrap" title="현재 화면 PDF/프린트 출력">
-                    <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">출력</span>
+                    <i class="fa-solid fa-print"></i> <span class="hidden xl:inline">출력</span>
                 </button>
                 <button onclick="toggleBoardMode()" class="bg-slate-700 hover:bg-slate-600 text-white px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm transition-colors border border-slate-600 flex items-center gap-1 sm:gap-2 min-h-10 whitespace-nowrap">
-                    <i class="fa-solid fa-tv"></i> <span class="hidden sm:inline">보드</span>
+                    <i class="fa-solid fa-tv"></i> <span class="hidden xl:inline">보드</span>
                 </button>
             </div>
         </div>
@@ -1459,7 +1459,7 @@
             }
             if (currentCategory !== 'All') {
                 badges.push({
-                    label: currentCategory,
+                    label: currentEquipKind !== 'All' ? currentCategory + ' · ' + currentEquipKind : currentCategory,
                     clear: () => { currentCategory = 'All'; currentEquipKind = 'All'; elCategoryFilter.value = 'All'; updateDashboard(); }
                 });
             }
@@ -1633,7 +1633,7 @@
             const same = (currentCategory === category) && (currentEquipKind === (kind || 'All'));
             currentCategory  = same ? 'All' : category;
             currentEquipKind = same ? 'All' : (kind || 'All');
-            if (elCategoryFilter) elCategoryFilter.value = currentCategory;
+            if (elCategoryFilter) elCategoryFilter.value = currentEquipKind !== 'All' && [...elCategoryFilter.options].some(o => o.value === currentCategory + '|' + currentEquipKind) ? currentCategory + '|' + currentEquipKind : currentCategory;
             updateDashboard();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2144,7 +2144,7 @@
             elYearFilter.addEventListener('change', (e) => { currentYear = e.target.value; updateDashboard(); });
             const elMonthFilter = document.getElementById('monthFilter');
             if (elMonthFilter) elMonthFilter.addEventListener('change', (e) => { currentMonth = e.target.value; updateDashboard(); });
-            elCategoryFilter.addEventListener('change', (e) => { currentCategory = e.target.value; updateDashboard(); });
+            elCategoryFilter.addEventListener('change', (e) => { const [c, k] = e.target.value.split('|'); currentCategory = c; currentEquipKind = k || 'All'; updateDashboard(); });
             /* 단가계약은 ERP 계약구분에 없는 값이라 품목명으로 거릅니다(matchUnitContract).
                그래서 드롭다운에서 고르면 계약구분은 전체로 두고 단가계약 스위치만 켭니다. */
             elProcurementFilter.addEventListener('change', (e) => {
@@ -2690,7 +2690,8 @@
 
             // Year
             elYearFilter.innerHTML = '<option value="All">전체 년도</option>';
-            const uniqueYears = [...new Set(db.map(d => getYearFromDate(d.date)))].filter(y => y > 0).sort();
+            // 12-22 — 예산을 넣은 해(2027 등)와 내년도 고를 수 있게. 자료가 없으면 0원으로 보입니다
+            const uniqueYears = [...new Set([...db.map(d => getYearFromDate(d.date)), ...Object.keys(BUDGET_SEED).map(Number), new Date().getFullYear() + 1])].filter(y => y > 0).sort();
             uniqueYears.forEach(y => {
                 const opt = document.createElement('option'); opt.value = y; opt.textContent = `${y}년`; elYearFilter.appendChild(opt);
             });
@@ -2700,6 +2701,11 @@
             const uniqueCategories = [...new Set(db.map(d => d.category))].filter(Boolean).sort();
             uniqueCategories.forEach(c => {
                 const opt = document.createElement('option'); opt.value = c; opt.textContent = c; elCategoryFilter.appendChild(opt);
+                // 12-22 — 공기구비품은 시험기기 · 교정 · 공기구비품 · 시험보조기구로 나눠 고를 수 있게 (값 = 「공기구비품|시험기기」)
+                if (c === '공기구비품') {
+                    const kinds = new Set(db.filter(d => d.category === '공기구비품').map(d => equipKind(d.item)));
+                    EQUIP_SUBS.filter(k => kinds.has(k)).forEach(k => { const o = document.createElement('option'); o.value = '공기구비품|' + k; o.textContent = '  └ ' + k; elCategoryFilter.appendChild(o); });
+                }
             });
 
             // Dept
