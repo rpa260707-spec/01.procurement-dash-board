@@ -2131,6 +2131,7 @@
             
             loadBudget();
             loadDeptBudgets();
+            applyBudgetSeed();   // 12-22 시험소모품 26·27 예산
             loadUploadInfo();
             renderSnapshotTable();
             initSections();
@@ -4108,6 +4109,31 @@
             alert(`✅ ${budgetYear()}년 부서 예산이 저장되었습니다.`);
         }
  
+        /* 12-22 — 시험소모품(예산과목 8230002) 예산을 예산시스템 엑셀(grid1_excel 2026-12-22)에서 옮겨 둡니다.
+           2026 = 전체 4,023,000,000 · 2027 = 전체 3,716,000,000. 부서 이름은 「(수익)·(공통)」을 떼고
+           자료의 부서명과 띄어쓰기 · 가운뎃점 무시하고 맞춥니다. 한 번만 넣고(BUDGET_SEED_REV), 그 뒤 고친 값은 그대로 둡니다. */
+        const BUDGET_SEED_REV = '1222-시험소모품';
+        const BUDGET_SEED = {
+            '2026': { total: 4023000000, dept: {'공공사업팀':2000000,'안전인증팀':1200000,'시험품질운영팀':10000000,'섬유소재평가팀':138000000,'분석화학평가팀':621340000,'역학성능평가팀':121617000,'가공성능평가팀':444831000,'신뢰성연구센터':3000000,'융합소재부품팀':40000000,'건설재료팀':122805000,'전장부품팀':68059000,'의장소재팀':152660000,'전동화부품팀':50000000,'수질환경팀':306324065,'기후환경팀':250000000,'토양·자원순환팀':335160000,'환경측정기기검사팀':50397000,'화학제품팀':100000000,'생활안전보건팀':155000000,'화학·바이오분석팀':356000000,'강남시험인증센터':3000000,'강북시험인증센터':2750000,'가산디지털시험인증센터':6910736,'안산시험인증센터':12000000,'대구시험인증센터':37620000,'울산시험인증센터':28454000,'부산시험인증센터':22027000,'김해시험인증센터':21704000,'전주시험인증센터':28500000,'광주시험인증센터':278588000,'대전충청시험인증센터':38000000,'연구원공통비용':215053199,} },
+            '2027': { total: 3716000000, dept: {'공공사업팀':2000000,'ESG인증센터':100000,'안전인증팀':1500000,'인증지원팀':30000,'시험품질운영팀':3823000,'섬유소재평가팀':112966000,'분석화학평가팀':652646000,'역학성능평가팀':74137000,'가공성능평가팀':293027000,'신뢰성연구센터':4024000,'융합소재부품팀':15000000,'건설재료팀':228789000,'전장부품팀':48385000,'의장소재팀':133268000,'전동화부품팀':19012000,'수질환경팀':297755000,'기후환경팀':49781000,'토양·자원순환팀':231062000,'환경측정기기검사팀':47983000,'화학제품팀':380000000,'생활안전보건팀':35207000,'화학·바이오분석팀':784623000,'강남시험인증센터':3018000,'가산디지털시험인증센터':2112000,'안산시험인증센터':7544000,'대구시험인증센터':16095000,'울산시험인증센터':8752000,'부산시험인증센터':8752000,'김해시험인증센터':7544000,'전주시험인증센터':10260000,'광주시험인증센터':221908000,'대전충청시험인증센터':13781000,'연구원공통비용':1116000,} }
+        };
+        function applyBudgetSeed() {
+            if (localStorage.getItem('dashboard_budget_seed') === BUDGET_SEED_REV) return;
+            const norm = s => String(s || '').replace(/[\s·・‧.]/g, '');
+            const inData = {};
+            db.forEach(d => { if (d.dept) inData[norm(d.dept)] = d.dept; });
+            Object.keys(BUDGET_SEED).forEach(y => {
+                const s = BUDGET_SEED[y];
+                annualBudgetsByYear[y] = s.total;
+                const bucket = deptBudgetsByYear[y] || (deptBudgetsByYear[y] = {});
+                Object.keys(s.dept).forEach(n => { bucket[inData[norm(n)] || n] = s.dept[n]; });
+            });
+            localStorage.setItem('dashboard_budget', JSON.stringify(annualBudgetsByYear));
+            localStorage.setItem('dashboard_dept_budgets', JSON.stringify(deptBudgetsByYear));
+            localStorage.setItem('dashboard_budget_seed', BUDGET_SEED_REV);
+            syncAnnualBudget();
+        }
+
         function loadDeptBudgets() {
             const saved = localStorage.getItem('dashboard_dept_budgets');
             if (!saved) return;
