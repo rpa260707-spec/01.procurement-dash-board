@@ -289,7 +289,7 @@
                 <!-- 로고 제거 — FITI 로고는 업무포털에만 둡니다 (2026-09-19) -->
                 <div>
                     <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight line-clamp-1">FITI시험연구원 구매현황</h1>
-                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 1220-A</p>
+                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 1222-A</p>
                 </div>
             </div>
 
@@ -2068,6 +2068,9 @@
         }
 
         // --- SAFE DATE PARSER ---
+        // 발주일로 받는 꼴 — 2000년 이후 YYYY-MM-DD (점 · 빗금도 허용)
+        const GOOD_DATE = /^20\d\d[-./](0[1-9]|1[0-2])[-./](0[1-9]|[12]\d|3[01])/;
+        let badDateRows = 0;
         function parseDateSafely(dateStr) {
             if (!dateStr) return new Date(0);
             const cleaned = String(dateStr).replace(/[\.\/]/g, '-').trim();
@@ -2107,6 +2110,8 @@
                     }
                     // 「시험소모품」은 「소모품」으로 합칩니다 — 분류가 둘로 갈려 같은 소모품이 두 칸에 나뉘던 것(11-04)
                     db.forEach(d => { if (d.category === '시험소모품') d.category = '소모품'; });
+                    // 12-22 — 발주일이 날짜가 아닌 줄(1900년대 · 「행」 같은 합계/머리글 줄)은 버립니다
+                    db = db.filter(d => GOOD_DATE.test(String(d.date || '')));
                     // Sort by date robustly
                     db.sort((a, b) => parseDateSafely(b.date) - parseDateSafely(a.date));
 
@@ -2374,7 +2379,7 @@
         }
 
         function processCSVData(rows) {
-     const prevDbCount = db.length;
+     const prevDbCount = db.length; badDateRows = 0;
             /* 전체 이력 파일(구매통계 등)을 「추가」로 넣으면 같은 건이 두 번 들어가 금액이 두 배가 됩니다(11-04 실제로 17.8B).
                새 파일이 기존 자료의 첫 날짜부터 다 들고 있으면 「추가」를 묻지 않고 교체합니다. */
             const toDay = v => (v instanceof Date && !isNaN(v)) ? v.toISOString().slice(0, 10)
@@ -2434,6 +2439,9 @@
                 } else {
                     rawDate = String(rawDate || '').trim();
                 }
+                // 12-22 — 날짜가 아닌 발주일(합계 줄 · 다른 칸이 잘못 읽힌 값 · 1900년대)은 건너뜁니다
+                if (!GOOD_DATE.test(rawDate)) { badDateRows++; return; }
+                rawDate = rawDate.slice(0, 10).replace(/[./]/g, '-');
 
                 const rawDept = String(row['요청부서'] || row['부서'] || '기타').trim();
                 const rawItem = String(row['품목명']).trim();
@@ -2589,7 +2597,7 @@
             elDataStatus.className = "text-emerald-400 font-bold";
            let qtyErrCount = 0;
             let amtErrCount = 0;
-            let dateErrCount = 0;
+            let dateErrCount = badDateRows; // 날짜가 아니어서 건너뛴 줄
             let codeErrCount = 0;
             let unclassifiedCount = 0;
  
