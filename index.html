@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FITI시험연구원 구매현황 · 전략구매팀</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cstyle%3Esvg%7Bcolor%3A%230052a4%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%237db8ee%7D%7D%3C%2Fstyle%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v16a2%202%200%200%200%202%202h16M4%2015l5.200-6%204.600%204.500%204.700-5.500%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M21.500%204l-1.400%207-5.400-4.700z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+<script>(function(){var b={50:"#eef5fb",100:"#dcebf8",200:"#b9d6ef",300:"#8cbce3",400:"#5b9bd5",500:"#2f7fc4",600:"#0052a4",700:"#00458a",800:"#003870",900:"#12305a",950:"#0b2140"},c={50:"#e8f8fa",100:"#d0f1f4",200:"#a5e3e9",300:"#6dd0da",400:"#24b8c6",500:"#1a9dab",600:"#12808c",700:"#0f6873",800:"#0d525b",900:"#0b3f46",950:"#072a2f"};if(window.tailwind)tailwind.config={theme:{extend:{colors:{blue:b,indigo:b,purple:b,violet:b,fuchsia:c}}}}})()</script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Chart.js Datalabels Plugin -->
@@ -120,15 +123,15 @@
         }
 
         /* Category Badges */
-        .badge-reagent { background-color: #f3e8ff; color: #7c3aed; border: 1px solid #e9d5ff; }
+        .badge-reagent { background-color: #deefff; color: #1167bc; border: 1px solid #c2e1ff; }
         .badge-print { background-color: #ffedd5; color: #b45309; border: 1px solid #fed7aa; }
-        .badge-consumable { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .badge-consumable { background-color: #dbeafe; color: #164d83; border: 1px solid #bfdbfe; }
         .badge-default { background-color: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
-        .badge-private { background-color: #ede9fe; color: #7c3aed; border: 1px solid #ddd6fe; }
+        .badge-private { background-color: #e2f4f6; color: #1167bc; border: 1px solid #c0dffd; }
         .badge-nara { background-color: #cffafe; color: #0891b2; border: 1px solid #a5f3fc; } /* Cyan */
         .badge-cmarket { background-color: #ffedd5; color: #ea580c; border: 1px solid #fed7aa; } /* Orange */
         .badge-biz { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; } /* Slate */
-        .badge-bidding { background-color: #e0e7ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+        .badge-bidding { background-color: #d6eaff; color: #1862ab; border: 1px solid #b1d8fe; }
    /* 필터 배지 */
         .filter-badge {
             display: inline-flex;
@@ -139,7 +142,7 @@
             font-size: 0.75rem;
             font-weight: 700;
             background-color: #eff6ff;
-            color: #1d4ed8;
+            color: #165da4;
             border: 1px solid #bfdbfe;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -224,7 +227,7 @@
   body{
     font-family:'Pretendard','Noto Sans KR',sans-serif; letter-spacing:-0.01em;
     background:
-      radial-gradient(1100px 520px at 0% -10%, rgba(37,99,235,.13), transparent 60%),
+      radial-gradient(1100px 520px at 0% -10%, rgba(18,110,201,.13), transparent 60%),
       radial-gradient(900px 480px at 100% -10%, rgba(13,148,136,.11), transparent 60%),
       linear-gradient(180deg,#e3ebf5 0%,#f5f7fb 380px,#f3f5f9 100%);
     background-attachment:fixed;
@@ -249,7 +252,7 @@
   .card > .absolute.right-0.top-0.h-full.w-1{left:0;right:0;top:0;width:auto!important;height:4px!important;opacity:.9}
   .kpi-value{letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
   select,input{border-radius:10px!important}
-  select:focus,input:focus{box-shadow:0 0 0 3px rgba(37,99,235,.18)!important}
+  select:focus,input:focus{box-shadow:0 0 0 3px rgba(18,110,201,.18)!important}
   table{font-variant-numeric:tabular-nums}
   thead th{letter-spacing:0}
   #xtraBtn{border-radius:999px}
@@ -266,7 +269,7 @@
   @media print{ body{background:#fff} header.bg-slate-800{background:#1e293b!important} }
 </style>
 <style id="fiti-scm">
-:root{--f-bg:#f3f5f8;--f-panel:#fff;--f-soft2:#f7f9fb;--f-line:#dfe5ec;--f-text:#1b2a3d;--f-mid:#43546a;--f-mute:#5d6b7c;--f-acc:#0052a4;--f-btn:#0052a4;--f-soft:#dcebf8;--f-head:#12305a;--f-rail:#00427f;--bg:#f3f5f8;--paper:#f3f5f8;--panel:#fff;--card:#fff;--surface:#fff;--sheet:#fff;--surface-2:#f7f9fb;--sheet-2:#f7f9fb;--line:#dfe5ec;--border:#dfe5ec;--rule:#dfe5ec;--rule-soft:#dfe5ec;--border-strong:#dfe5ec;--line-2:#dfe5ec;--text:#1b2a3d;--ink:#1b2a3d;--text-2:#43546a;--ink2:#43546a;--ink-mid:#43546a;--body:#43546a;--muted:#5d6b7c;--mute:#5d6b7c;--text-3:#5d6b7c;--ink-dim:#5d6b7c;--text-muted:#5d6b7c;--accent:#0052a4;--blue:#0052a4;--acc:#0052a4;--teal:#0052a4;--accent-2:#0052a4;--accent-strong:#0052a4;--teal-ink:#0052a4;--brand:#0052a4;--brand-2:#0052a4;--bid:#0052a4;--lease:#0052a4;--accent-soft:#dcebf8;--soft:#dcebf8;--blue-light:#dcebf8;--teal-soft:#dcebf8;--brand-soft:#dcebf8;--blue-bg:#dcebf8;--bid-soft:#dcebf8;--shadow:0 1px 4px rgba(16,36,64,0.12);--radius:6px}
+:root{--f-bg:#f3f5f8;--f-panel:#fff;--f-soft2:#f7f9fb;--f-line:#dfe5ec;--f-text:#1b2a3d;--f-mid:#43546a;--f-mute:#5d6b7c;--f-acc:#0052a4;--f-btn:#0052a4;--f-soft:#dcebf8;--f-head:#12305a;--f-rail:#0052a4;--bg:#f3f5f8;--paper:#f3f5f8;--panel:#fff;--card:#fff;--surface:#fff;--sheet:#fff;--surface-2:#f7f9fb;--sheet-2:#f7f9fb;--line:#dfe5ec;--border:#dfe5ec;--rule:#dfe5ec;--rule-soft:#dfe5ec;--border-strong:#dfe5ec;--line-2:#dfe5ec;--text:#1b2a3d;--ink:#1b2a3d;--text-2:#43546a;--ink2:#43546a;--ink-mid:#43546a;--body:#43546a;--muted:#5d6b7c;--mute:#5d6b7c;--text-3:#5d6b7c;--ink-dim:#5d6b7c;--text-muted:#5d6b7c;--accent:#0052a4;--blue:#0052a4;--acc:#0052a4;--teal:#0052a4;--accent-2:#0052a4;--accent-strong:#0052a4;--teal-ink:#0052a4;--brand:#0052a4;--brand-2:#0052a4;--bid:#0052a4;--lease:#0052a4;--accent-soft:#dcebf8;--soft:#dcebf8;--blue-light:#dcebf8;--teal-soft:#dcebf8;--brand-soft:#dcebf8;--blue-bg:#dcebf8;--bid-soft:#dcebf8;--shadow:0 1px 4px rgba(16,36,64,0.12);--radius:6px}
 
 body{background:var(--f-bg)!important;background-image:none!important;color:var(--f-text)}
 .rail{position:fixed;inset:0 auto 0 0;width:200px;z-index:25;background:var(--f-rail);display:flex;flex-direction:column;overflow:hidden auto;font-size:14px;line-height:1.4}
@@ -274,7 +277,7 @@ body{background:var(--f-bg)!important;background-image:none!important;color:var(
 .rail a{display:flex;align-items:center;gap:12px;padding:11px 20px;color:#d5e3f1;text-decoration:none;white-space:nowrap;font-weight:500}
 .rail a:hover{background:rgba(255,255,255,.09);color:#fff}.rail a.on{background:var(--f-bg);box-shadow:inset 4px 0 0 #24b8c6;color:var(--f-acc);font-weight:700}
 .rail a:focus-visible,.rail button:focus-visible{outline:2px solid #8cc4ee;outline-offset:-2px}
-.rail svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rail svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rail button{margin-top:auto;flex:none;height:44px;border:0;border-radius:0;background:rgba(255,255,255,.08);color:#d5e3f1;cursor:pointer;display:grid;place-items:center}
 body{padding-left:200px}
 body.slim{padding-left:60px}.slim .rail{width:60px}.slim .rail a{padding-inline:20px}.slim .rail a span,.slim .rail__b{visibility:hidden}.slim .rail__b{padding-inline:0}.slim .rail button svg{transform:rotate(180deg)}
@@ -289,22 +292,33 @@ header a,header button,header label{background:#fff!important;color:var(--f-acc)
 .card div:has(>i.fa-solid:only-child){flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0!important}.card div:has(>i.fa-solid:only-child){border-radius:50%!important;background:var(--f-soft)!important;color:var(--f-acc)!important}
 header [class*="text-amber"],header [class*="text-yellow"],header #saveBadge,header [style*="fbbf24"]{color:#8a5a00!important}main [class*="border-l-4"]{border-left-color:var(--f-acc)!important}
 .bg-blue-600,.bg-indigo-600,.bg-purple-600,.bg-violet-600{background-color:var(--f-btn)!important}main .bg-blue-600,main .bg-purple-600,main .bg-indigo-600{border-radius:999px}
+.card:has(>div.items-start+h3){display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-content:start;align-items:center;padding:18px 16px!important}
+.card:has(>div.items-start+h3)>div.items-start{display:contents}.card>div.items-start>p{grid-column:2;grid-row:2;margin:2px 0 0;font-size:13px;font-weight:600!important;letter-spacing:0;color:var(--f-mid)!important}
+.card>div.items-start>div:has(>i.fa-solid:only-child){grid-column:1;grid-row:1/3;width:42px!important;height:42px!important;font-size:17px;background:#c9f0f3!important;color:var(--f-head)!important}
+.card>div.items-start+h3{grid-column:2;grid-row:1;margin:0;font-size:clamp(17px,1.45vw,23px)!important;line-height:1.25;font-weight:700!important;color:var(--f-head);letter-spacing:-.04em}#kpi-amt{white-space:nowrap;font-size:clamp(15px,1.15vw,22px)!important}.card:has(>div.items-start+h3) :is(.bg-rose-50,.bg-amber-50,.bg-emerald-50,.bg-blue-50,.bg-purple-50,.bg-indigo-50,.bg-cyan-50,.bg-fuchsia-50,.bg-pink-50){background:var(--f-soft)!important;color:var(--f-acc)!important}
+.card:has(>div.items-start+h3)>div:not(.items-start){grid-column:1/-1;margin-top:12px!important}.card:has(>div.items-start+h3) .bg-slate-50:not([id$=-pct]){background:none!important;border-top:1px solid var(--f-line);border-radius:0!important;padding:10px 0 0!important}
+.card:has(>div.items-start+h3) [id$=-pct]{background:var(--f-soft)!important;color:var(--f-acc)!important;border-radius:999px;padding:2px 9px}.card:has(>div.items-start+h3) span:has(>i){color:var(--f-acc)!important}
+.section-toggle-btn h3{font-size:16px!important;font-weight:700!important;color:var(--f-head)!important}.section-toggle-btn h3>span.w-1{display:none}
+#section-content-stats2 .grid>div{background:var(--f-soft2)!important}#section-content-stats2 .grid .font-black{color:var(--f-acc)!important}
+#section-donut .section-content>div{height:300px}
+@media(max-width:640px){.card:has(>div.items-start+h3)>div.items-start>div:has(>i.fa-solid:only-child){width:34px!important;height:34px!important;font-size:14px}.card:has(>div.items-start+h3){grid-template-columns:34px minmax(0,1fr);column-gap:9px;padding:14px 12px!important}.card>div.items-start>div:has(>i){width:34px!important;height:34px!important;font-size:14px}.card>div.items-start+h3{font-size:16px!important}
+.card:has(>div.items-start+h3)>div.flex:not(.items-start){flex-wrap:wrap;gap:4px}#section-donut .section-content>div{height:380px}#section-burndown canvas,#section-trend canvas{min-height:0}.section-toggle-btn{align-items:flex-start;gap:8px}.section-toggle-btn .bg-slate-100{display:none}}
 </style>
 </head>
 <body class="text-slate-800">
 <!-- 화면 구성 참고: "SCM(Supply Chain Management)" by Mathias Abdissa Mengesha, figma.com/community/file/1354682817335330954, CC BY 4.0 — 색과 구성을 FITI 에 맞게 바꿈 -->
 <nav class="rail" id="rail" aria-label="시스템 메뉴">
 <div class="rail__b"><b>전략구매팀</b><span>사업지원본부</span></div>
-<a href="https://fiti-procurement-portal.vercel.app/" title="업무포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>업무포털</span></a>
-<a href="https://procurement-dash-board.vercel.app/" class="on" aria-current="page" title="구매현황"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>구매현황</span></a>
-<a href="https://flower-delivery-dashboard-nu.vercel.app/" title="화환 배송"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14v7M12 9.5a2 2 0 1 0 0 .01M12 7.5C9 2 6 7 10 9.500C4 9 6 15 11 11.500M12 7.500C15 2 18 7 14 9.500C20 9 18 15 13 11.500"/></svg><span>화환 배송</span></a>
-<a href="https://housing-ruddy.vercel.app/" title="사택 임차"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><span>사택 임차</span></a>
-<a href="https://lease-asset.vercel.app/" title="임차관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>임차관리</span></a>
-<a href="https://price-sand.vercel.app/" title="가격검색"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M16 16l4 4"/></svg><span>가격검색</span></a>
-<a href="https://boxhero-fiti.vercel.app/" title="재고관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>재고관리</span></a>
-<a href="https://intern-study.vercel.app/" title="업무 매뉴얼"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6"/></svg><span>업무 매뉴얼</span></a>
-<a href="https://fiti-dept-portal.vercel.app/" title="수요부서 포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 20c0-4 2-6 6-6s6 2 6 6M16 6a3 3 0 0 1 0 5M18 14c2 1 3 3 3 6"/></svg><span>수요부서 포털</span></a>
-<a href="https://biportal-fiti.vercel.app/" title="BI 대시보드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8M4 21h16"/></svg><span>BI 대시보드</span></a>
+<a href="https://fiti-procurement-portal.vercel.app/" title="업무포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity=".24" d="M5 10v9a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19v-9l-7-6z"/><path d="M2.500 11.500L11 4a1.500 1.500 0 0 1 2 0l8.500 7.500"/><path fill="currentColor" stroke="none" d="M9.800 20.500v-5a1 1 0 0 1 1-1h2.400a1 1 0 0 1 1 1v5z"/></svg><span>업무포털</span></a>
+<a href="https://procurement-dash-board.vercel.app/" class="on" aria-current="page" title="구매현황"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16M4 15l5.200-6 4.600 4.500 4.700-5.500"/><path fill="currentColor" stroke="none" d="M21.500 4l-1.400 7-5.400-4.700z"/></svg><span>구매현황</span></a>
+<a href="https://flower-delivery-dashboard-nu.vercel.app/" title="화환 배송"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" fill-opacity=".24"><circle cx="12" cy="5.300" r="2.700"/><circle cx="15.900" cy="8.100" r="2.700"/><circle cx="14.400" cy="12.700" r="2.700"/><circle cx="9.600" cy="12.700" r="2.700"/><circle cx="8.100" cy="8.100" r="2.700"/></g><circle fill="currentColor" stroke="none" cx="12" cy="9.400" r="1.900"/><path d="M12 15.500V22M12 21c2.600 0 4.300-1 5-3"/></svg><span>화환 배송</span></a>
+<a href="https://housing-ruddy.vercel.app/" title="사택 임차"><svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" fill-opacity=".24" x="3" y="3" width="10" height="18" rx="1.500"/><path d="M13 9h6.500A1.500 1.500 0 0 1 21 10.500v9a1.500 1.500 0 0 1-1.500 1.500H13M6.500 7.500h.01M9.500 7.500h.01M6.500 11.500h.01M9.500 11.500h.01M17 13h.01M17 17h.01"/><path fill="currentColor" stroke="none" d="M6.500 21v-4.500h3V21z"/></svg><span>사택 임차</span></a>
+<a href="https://lease-asset.vercel.app/" title="임차관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity=".24" d="M6.500 2.800H13l6 6V19a2.200 2.200 0 0 1-2.200 2.200H7.200A2.200 2.200 0 0 1 5 19V5a2.200 2.200 0 0 1 1.500-2.200z"/><path d="M13 3v4.500A1.500 1.500 0 0 0 14.500 9H19M8.500 13h7M8.500 16.800h7"/></svg><span>임차관리</span></a>
+<a href="https://price-sand.vercel.app/" title="가격검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="currentColor" fill-opacity=".24" cx="10.300" cy="10.300" r="6.800"/><path stroke-width="2.200" d="M15.500 15.500l5.500 5.500"/></svg><span>가격검색</span></a>
+<a href="https://boxhero-fiti.vercel.app/" title="재고관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity=".24" d="M11 3.300a2 2 0 0 1 2 0l6.500 3.500a1.500 1.500 0 0 1 .8 1.300v7.800a1.500 1.500 0 0 1-.8 1.300L13 20.700a2 2 0 0 1-2 0l-6.500-3.500a1.500 1.500 0 0 1-.8-1.300V8.100a1.500 1.500 0 0 1 .8-1.300z"/><path d="M4 7.600l8 4.200 8-4.200M12 11.800V21M8 5l8 4.300"/></svg><span>재고관리</span></a>
+<a href="https://intern-study.vercel.app/" title="업무 매뉴얼"><svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" fill-opacity=".24" x="7" y="3" width="14.500" height="18" rx="2.800"/><path d="M7 9H5a2.200 2.200 0 0 0-2.200 2.200v7a2.800 2.800 0 0 0 2.800 2.800H10M10.500 7h7.500M10.500 10.500h7.500M17.500 14.500h.6M17.500 17.500h.6"/><rect fill="currentColor" stroke="none" x="10" y="13.500" width="4.800" height="4.800" rx=".8"/></svg><span>업무 매뉴얼</span></a>
+<a href="https://fiti-dept-portal.vercel.app/" title="수요부서 포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-opacity=".24" d="M13.500 16.800H4V6.800A1.800 1.800 0 0 1 5.800 5h12A1.800 1.800 0 0 1 19.600 6.800V8"/><path d="M1.500 20H13"/><rect fill="currentColor" fill-opacity=".24" x="16" y="11" width="6.500" height="10" rx="1.600"/><path d="M19 13.500h.5"/></svg><span>수요부서 포털</span></a>
+<a href="https://biportal-fiti.vercel.app/" title="BI 대시보드"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" fill-opacity=".24"><rect x="3" y="12.500" width="4.500" height="8.500" rx="1.200"/><rect x="9.750" y="8" width="4.500" height="13" rx="1.200"/><rect x="16.500" y="3" width="4.500" height="18" rx="1.200"/></g></svg><span>BI 대시보드</span></a>
 <button type="button" id="railBtn" aria-label="메뉴 접기 · 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 </nav>
 <script>(function(){var b=document.body,K='fiti.rail',v=null;try{v=localStorage.getItem(K);
@@ -533,7 +547,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 <h3 class="text-lg sm:text-2xl font-black text-slate-800 kpi-value" id="kpi-budget-rate">-</h3>
                 <!-- Progress Bar -->
                 <div class="mt-2 w-full bg-slate-100 rounded-full h-2">
-                    <div id="kpi-budget-bar" class="h-2 rounded-full transition-all duration-500" style="width:0%; background-color:#3b82f6;"></div>
+                    <div id="kpi-budget-bar" class="h-2 rounded-full transition-all duration-500" style="width:0%; background-color:#0052a4;"></div>
                 </div>
                 <div class="mt-2 flex items-center justify-between text-xs font-medium text-slate-500">
                     <span id="kpi-budget-used">집행: -</span>
@@ -972,11 +986,11 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     <div class="mt-3 flex items-center gap-2 text-xs text-slate-400">
                         <span>낮음</span>
                         <div class="flex gap-0.5">
-                            <div class="w-4 h-4 rounded" style="background-color:#ede9fe"></div>
-                            <div class="w-4 h-4 rounded" style="background-color:#c4b5fd"></div>
-                            <div class="w-4 h-4 rounded" style="background-color:#8b5cf6"></div>
-                            <div class="w-4 h-4 rounded" style="background-color:#6d28d9"></div>
-                            <div class="w-4 h-4 rounded" style="background-color:#3b0764"></div>
+                            <div class="w-4 h-4 rounded" style="background-color:#e2f4f6"></div>
+                            <div class="w-4 h-4 rounded" style="background-color:#a5dbe3"></div>
+                            <div class="w-4 h-4 rounded" style="background-color:#3f9fc0"></div>
+                            <div class="w-4 h-4 rounded" style="background-color:#0052a4"></div>
+                            <div class="w-4 h-4 rounded" style="background-color:#00305c"></div>
                         </div>
                         <span>높음</span>
                     </div>
@@ -1439,6 +1453,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
 
         // --- GLOBAL DATA STORE ---
         Chart.register(ChartDataLabels);
+        const NARROW = window.innerWidth < 640;
+        const SCM_PALETTE = ['#0052a4','#24b8c6','#a3afd0','#8fe0e6','#4f86c2','#12808c','#c8d3ea','#0b2e54','#dfe4ec'];
+        Chart.defaults.font.family = "'Pretendard','Noto Sans KR',sans-serif"; Chart.defaults.color = '#4a5b70';
+        Chart.defaults.plugins.legend.labels.boxHeight = 12; Chart.defaults.elements.line.borderWidth = 2.5;
+        const _legend = Chart.defaults.plugins.legend.labels.generateLabels;
+        Chart.defaults.plugins.legend.labels.generateLabels = (c) => _legend(c).map(l => ({ ...l, fillStyle: l.strokeStyle || l.fillStyle, lineWidth: 0 }));
         Chart.defaults.set('plugins.datalabels', { display: false });
 
         let db = []; 
@@ -1781,7 +1801,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             // 현재 적용 예산 — 부서 → 분류 → 전사 순
             const activeBudget = resolveBudget().amount;
 
-            const yearColors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
+            const yearColors = SCM_PALETTE;
             const datasets = [];
  
             // 연도별 누적 집행액 라인
@@ -1815,7 +1835,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     }
                 });
  
-                const color = yearColors[index % yearColors.length];
+                const color = yearColors[(years.length - 1 - index) % yearColors.length];
                 datasets.push({
                     label: `${year}년 누적집행`,
                     data: cumulative,
@@ -1823,7 +1843,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     backgroundColor: color + '15',
                     fill: true,
                     tension: 0.3,
-                    pointRadius: 4,
+                    pointRadius: 0, pointHoverRadius: 5,
                     pointBackgroundColor: color,
                     spanGaps: false
                 });
@@ -1872,7 +1892,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                         y: {
                             beginAtZero: true,
                             grid: { color: '#f1f5f9' },
-                            title: { display: true, text: '누적 집행액 (원)', font: { size: 11, weight: 'bold' } },
+                            title: { display: !NARROW, text: '누적 집행액 (원)', font: { size: 11, weight: 'bold' } },
                             ticks: { font: { size: 11 }, callback: (val) => formatCompactNumber(val) }
                         },
                         x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
@@ -2059,7 +2079,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
         let chartDept = null;
 
         // Palette for consistency
-        const colorPalette = ['#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#64748b', '#0ea5e9', '#84cc16', '#ec4899', '#6366f1'];
+        const colorPalette = SCM_PALETTE;
 
         // DOM Elements
         const elYearFilter = document.getElementById('yearFilter');
@@ -3034,7 +3054,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 const remain = activeBudget - budgetAmt;
                 const isOver = budgetAmt > activeBudget;
                 void totalAmt;   // 예산 계산에는 더 쓰지 않습니다 (분류 필터를 탄 budgetAmt 사용)
-                const barColor = rate >= 100 ? '#ef4444' : rate >= 80 ? '#f59e0b' : '#3b82f6';
+                const barColor = rate >= 100 ? '#ef4444' : rate >= 80 ? '#f59e0b' : '#0052a4';
 
                 budgetRateEl.innerHTML = `<span style="color:${barColor}">${rate.toFixed(1)}%</span>`;
                 budgetBarEl.style.width = rateCapped + '%';
@@ -3112,7 +3132,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 yoyPrevEl.innerText = `${compareYear}년: ${formatCompactNumber(prevAmt)}`;
                 yoyCurrEl.innerText = `${targetYear}년: ${formatCompactNumber(currAmt)}`;
             } else if (currAmt > 0) {
-                yoyEl.innerHTML = `<span style="color:#3b82f6">신규</span>`;
+                yoyEl.innerHTML = `<span style="color:#1786f4">신규</span>`;
                 yoyPrevEl.innerText = `${compareYear}년: 데이터 없음`;
                 yoyCurrEl.innerText = `${targetYear}년: ${formatCompactNumber(currAmt)}`;
             } else {
@@ -3177,17 +3197,17 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             function getHeatColor(val, max) {
                 if (max === 0 || val === 0) return '#f8fafc';
                 const ratio = val / max;
-                if (ratio >= 0.8) return '#3b0764';
-                if (ratio >= 0.6) return '#6d28d9';
-                if (ratio >= 0.4) return '#8b5cf6';
-                if (ratio >= 0.2) return '#c4b5fd';
-                return '#ede9fe';
+                if (ratio >= 0.8) return '#00305c';
+                if (ratio >= 0.6) return '#0052a4';
+                if (ratio >= 0.4) return '#3f9fc0';
+                if (ratio >= 0.2) return '#a5dbe3';
+                return '#e2f4f6';
             }
  
             function getTextColor(val, max) {
                 if (max === 0 || val === 0) return '#94a3b8';
                 const ratio = val / max;
-                return ratio >= 0.4 ? '#ffffff' : '#4c1d95';
+                return ratio >= 0.4 ? '#ffffff' : '#0b2e54';
             }
  
             // 바디 렌더링
@@ -3274,7 +3294,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             type: 'bar',
                             label: '발주금액',
                             data: barData,
-                            backgroundColor: '#fb923c',
+                            backgroundColor: '#24b8c6',
                             borderRadius: 4,
                             yAxisID: 'y'
                         },
@@ -3282,10 +3302,10 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             type: 'line',
                             label: '누적비율(%)',
                             data: lineData,
-                            borderColor: '#6d28d9',
+                            borderColor: '#0052a4',
                             backgroundColor: 'transparent',
-                            pointRadius: 3,
-                            pointBackgroundColor: '#6d28d9',
+                            pointRadius: 0, pointHoverRadius: 5,
+                            pointBackgroundColor: '#0052a4',
                             tension: 0.3,
                             yAxisID: 'y2'
                         }
@@ -3511,12 +3531,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                나라장터가 늘 0원인데도 「나라장터 입찰 (0.0%)」이 범례 한 줄을 차지했습니다.
                분류 로직은 남겨 두었으니 나라장터 건이 들어오면 이 조각이 다시 나타납니다. */
             const slices = [
-                { name: '수의계약',          amt: privateAmt, color: '#a855f7' },
-                { name: '나라장터 입찰',     amt: naraAmt,    color: '#06b6d4' },
-                { name: '입찰-소모품',       amt: cmarketAmt, color: '#f97316' },
-                { name: '입찰-사업비',       amt: bidbizAmt,  color: '#db2777' },
-                { name: '입찰-일반구매요청', amt: bidgenAmt,  color: '#6366f1' },
-                { name: '사업비',            amt: bizAmt,     color: '#64748b' }
+                { name: '수의계약',          amt: privateAmt, color: '#0052a4' },
+                { name: '나라장터 입찰',     amt: naraAmt,    color: '#4f86c2' },
+                { name: '입찰-소모품',       amt: cmarketAmt, color: '#24b8c6' },
+                { name: '입찰-사업비',       amt: bidbizAmt,  color: '#a3afd0' },
+                { name: '입찰-일반구매요청', amt: bidgenAmt,  color: '#8fe0e6' },
+                { name: '사업비',            amt: bizAmt,     color: '#12808c' }
             ].filter(s => s.amt > 0);
 
             const labels   = slices.map(s => `${s.name}${getPctStr(s.amt)}`);
@@ -3530,18 +3550,18 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 type: 'doughnut',
                 data: {
                     labels: labels,
-                    datasets: [{ data: data, backgroundColor: bgColors, borderWidth: 0 }]
+                    datasets: [{ data: data, backgroundColor: bgColors, borderWidth: 2, borderColor: '#fff' }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { 
                         legend: { 
-                            position: 'right', 
+                            position: NARROW ? 'bottom' : 'right', 
                             labels: { 
                                 boxWidth: 12, 
                                 font: { size: 12, family: 'Noto Sans KR', weight: 'bold' }, 
-                                padding: 15 
+                                padding: NARROW ? 10 : 14 
                             } 
                         },
                         tooltip: {
@@ -3558,7 +3578,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             }
                         },
                         datalabels: {
-                            display: true,
+                            display: false,
                             color: '#ffffff',
                             font: { family: 'Noto Sans KR', weight: 'bold', size: 11 },
                             formatter: (value, ctx) => {
@@ -3571,14 +3591,14 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             }
                         }
                     },
-                    cutout: '65%'
+                    cutout: '58%'
                 }
             });
         }
 
         function updateTrendChart() {
             const years = [...new Set(filteredData.map(d => getYearFromDate(d.date)))].filter(y => y > 0).sort();
-            const yearColors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
+            const yearColors = SCM_PALETTE;
  
             const datasets = [];
  
@@ -3598,7 +3618,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     }
                 });
  
-                const color = yearColors[index % yearColors.length];
+                const color = yearColors[(years.length - 1 - index) % yearColors.length];
  
                 // 금액 라인
                 datasets.push({
@@ -3607,9 +3627,9 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     data: monthlyAmt,
                     borderColor: color,
                     backgroundColor: color + '1A',
-                    fill: true,
+                    fill: false,
                     tension: 0.4,
-                    pointRadius: 4,
+                    pointRadius: 0, pointHoverRadius: 5,
                     yAxisID: 'y'
                 });
  
@@ -3619,9 +3639,9 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                         type: 'bar',
                         label: `${year}년 건수`,
                         data: monthlyCount,
-                        backgroundColor: color + '30',
-                        borderColor: color + '60',
-                        borderWidth: 1,
+                        backgroundColor: '#c9f0f3',
+                        borderColor: '#c9f0f3',
+                        borderWidth: 0,
                         borderRadius: 3,
                         yAxisID: 'y2'
                     });
@@ -3660,14 +3680,14 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             beginAtZero: true,
                             position: 'left',
                             grid: { color: '#f1f5f9' },
-                            title: { display: true, text: '금액 (원)', font: { size: 11, weight: 'bold' } },
+                            title: { display: !NARROW, text: '금액 (원)', font: { size: 11, weight: 'bold' } },
                             ticks: { font: { size: 11 }, callback: (val) => formatCompactNumber(val) }
                         },
                         y2: {
                             beginAtZero: true,
-                            position: 'right',
+                            position: 'right', grace: '180%',
                             grid: { display: false },
-                            title: { display: true, text: '건수', font: { size: 11, weight: 'bold' } },
+                            title: { display: !NARROW, text: '건수', font: { size: 11, weight: 'bold' } },
                             ticks: { font: { size: 10 }, callback: (val) => fmt(val) + '건' }
                         },
                         x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
@@ -3699,7 +3719,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             });
             const data = entries.map(([, amt]) => amt);
             const bgColors = entries.map(([dept], i) =>
-                (i === entries.length - 1 && restSum > 0) ? '#cbd5e1' : (deptColorMap[dept] || '#94a3b8'));
+                (i === entries.length - 1 && restSum > 0) ? '#dfe4ec' : SCM_PALETTE[i]);
 
             const ctx = document.getElementById('deptChart').getContext('2d');
             if (chartDept) chartDept.destroy();
@@ -3712,20 +3732,20 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             };
  
             chartDept = new Chart(ctx, {
-                type: 'doughnut',
+                type: 'pie',
                 data: {
                     labels: labels,
-                    datasets: [{ data: data, backgroundColor: bgColors, borderWidth: 0 }]
+                    datasets: [{ data: data, backgroundColor: bgColors, borderWidth: 2, borderColor: '#fff' }]
                 },
                 options: {
                     responsive: true, maintainAspectRatio: false,
                     plugins: {
                         legend: {
-                            position: 'right',
+                            position: NARROW ? 'bottom' : 'right',
                             labels: {
                                 boxWidth: 12,
                                 font: { size: 12, family: 'Noto Sans KR' },
-                                padding: 15,
+                                padding: NARROW ? 10 : 14,
                                 generateLabels: (chart) => {
                                     const datasets = chart.data.datasets;
                                     return chart.data.labels.map((label, i) => ({
@@ -3751,7 +3771,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             }
                         },
                         datalabels: {
-                            display: true,
+                            display: false,
                             color: '#ffffff',
                             font: { family: 'Noto Sans KR', weight: 'bold', size: 11 },
                             formatter: (value, ctx) => {
@@ -3764,7 +3784,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             }
                         }
                     },
-                    cutout: '65%'
+                    cutout: 0
                 }
             });
         }
@@ -4260,7 +4280,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 const barColor = rate === null ? '#e2e8f0'
                     : rate >= 100 ? '#ef4444'
                     : rate >= 80 ? '#f59e0b'
-                    : '#8b5cf6';
+                    : '#3f9fc0';
  
                 const barWidth = rate === null ? 0 : Math.min(rate, 100).toFixed(1);
  
@@ -4304,7 +4324,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             const totalBarColor = totalRate === null ? '#e2e8f0'
                 : totalRate >= 100 ? '#ef4444'
                 : totalRate >= 80 ? '#f59e0b'
-                : '#8b5cf6';
+                : '#3f9fc0';
  
             tfoot.innerHTML = `
                 <tr class="font-black text-slate-800">
@@ -4357,7 +4377,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 return;
             }
  
-            const yearColors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6'];
+            const yearColors = SCM_PALETTE;
  
             const datasets = years.map((year, index) => {
                 const monthlyData = new Array(12).fill(null);
@@ -4373,14 +4393,14 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                         monthlyData[m] = Math.round(avg);
                     }
                 }
-                const color = yearColors[index % yearColors.length];
+                const color = yearColors[(years.length - 1 - index) % yearColors.length];
                 return {
                     label: `${year}년 평균단가`,
                     data: monthlyData,
                     borderColor: color,
                     backgroundColor: 'transparent',
                     tension: 0.4,
-                    pointRadius: 4,
+                    pointRadius: 0, pointHoverRadius: 5,
                     pointBackgroundColor: color,
                     spanGaps: true // null 구간 연결
                 };
@@ -4412,7 +4432,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                         y: {
                             beginAtZero: false,
                             grid: { color: '#f1f5f9' },
-                            title: { display: true, text: '평균단가 (원)', font: { size: 11, weight: 'bold' } },
+                            title: { display: !NARROW, text: '평균단가 (원)', font: { size: 11, weight: 'bold' } },
                             ticks: { font: { size: 11 }, callback: (val) => formatCompactNumber(val) }
                         },
                         x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
@@ -4421,7 +4441,9 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             });
         }
  
-  // --- 섹션 접기/펼치기 ---
+  // SCM 원본처럼 도넛 · 파이를 숫자 카드 바로 아래로
+        document.getElementById('section-burndown').before(document.getElementById('section-donut'));
+        // --- 섹션 접기/펼치기 ---
         const sectionIds = ['trend', 'donut', 'pivot', 'stats', 'unitprice', 'snapshot', 'detail', 'avgprice', 'deptbudget', 'burndown'];
  
         function toggleSection(id) {
@@ -4797,7 +4819,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 const tones = {
                     ok:   'background:#d1fae5;color:#047857;border:1px solid #6ee7b7',
                     warn: 'background:#fef3c7;color:#92400e;border:1px solid #fcd34d',
-                    busy: 'background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd'
+                    busy: 'background:#dbeafe;color:#165da4;border:1px solid #93c5fd'
                 };
                 el.style.cssText += ';' + (tones[tone] || tones.ok);
                 el.textContent = text;
