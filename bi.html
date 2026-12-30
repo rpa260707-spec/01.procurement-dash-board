@@ -48,8 +48,48 @@
   footer{text-align:center;font-size:12px;color:var(--mute);padding:20px 16px 32px}
   @media (max-width:640px){header p{display:none}header h1{font-size:16px}main{padding:12px 16px}.card{padding:12px}table{font-size:13px}}
 </style>
+<style id="fiti-scm">
+:root{--f-bg:#f3f5f8;--f-panel:#fff;--f-soft2:#f7f9fb;--f-line:#dfe5ec;--f-text:#1b2a3d;--f-mid:#43546a;--f-mute:#5d6b7c;--f-acc:#0052a4;--f-btn:#0052a4;--f-soft:#dcebf8;--f-head:#12305a;--f-rail:#00427f;--bg:#f3f5f8;--paper:#f3f5f8;--panel:#fff;--card:#fff;--surface:#fff;--sheet:#fff;--surface-2:#f7f9fb;--sheet-2:#f7f9fb;--line:#dfe5ec;--border:#dfe5ec;--rule:#dfe5ec;--rule-soft:#dfe5ec;--border-strong:#dfe5ec;--line-2:#dfe5ec;--text:#1b2a3d;--ink:#1b2a3d;--text-2:#43546a;--ink2:#43546a;--ink-mid:#43546a;--body:#43546a;--muted:#5d6b7c;--mute:#5d6b7c;--text-3:#5d6b7c;--ink-dim:#5d6b7c;--text-muted:#5d6b7c;--accent:#0052a4;--blue:#0052a4;--acc:#0052a4;--teal:#0052a4;--accent-2:#0052a4;--accent-strong:#0052a4;--teal-ink:#0052a4;--brand:#0052a4;--brand-2:#0052a4;--bid:#0052a4;--lease:#0052a4;--accent-soft:#dcebf8;--soft:#dcebf8;--blue-light:#dcebf8;--teal-soft:#dcebf8;--brand-soft:#dcebf8;--blue-bg:#dcebf8;--bid-soft:#dcebf8;--shadow:0 1px 4px rgba(16,36,64,0.12);--radius:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--f-bg:#0d1520;--f-panel:#152131;--f-soft2:#1a283a;--f-line:#28374a;--f-text:#e6edf5;--f-mid:#b9c7d6;--f-mute:#9db0c5;--f-acc:#7db8ee;--f-btn:#2873b8;--f-soft:#17304c;--f-head:#e6edf5;--f-rail:#091a2e;--bg:#0d1520;--paper:#0d1520;--panel:#152131;--card:#152131;--surface:#152131;--sheet:#152131;--surface-2:#1a283a;--sheet-2:#1a283a;--line:#28374a;--border:#28374a;--rule:#28374a;--rule-soft:#28374a;--border-strong:#28374a;--line-2:#28374a;--text:#e6edf5;--ink:#e6edf5;--text-2:#b9c7d6;--ink2:#b9c7d6;--ink-mid:#b9c7d6;--body:#b9c7d6;--muted:#9db0c5;--mute:#9db0c5;--text-3:#9db0c5;--ink-dim:#9db0c5;--text-muted:#9db0c5;--accent:#7db8ee;--blue:#7db8ee;--acc:#7db8ee;--teal:#7db8ee;--accent-2:#7db8ee;--accent-strong:#7db8ee;--teal-ink:#7db8ee;--brand:#7db8ee;--brand-2:#7db8ee;--bid:#7db8ee;--lease:#7db8ee;--accent-soft:#17304c;--soft:#17304c;--blue-light:#17304c;--teal-soft:#17304c;--brand-soft:#17304c;--blue-bg:#17304c;--bid-soft:#17304c;--shadow:0 1px 4px rgba(16,36,64,0.4);--radius:6px}}
+:root[data-theme="dark"]{--f-bg:#0d1520;--f-panel:#152131;--f-soft2:#1a283a;--f-line:#28374a;--f-text:#e6edf5;--f-mid:#b9c7d6;--f-mute:#9db0c5;--f-acc:#7db8ee;--f-btn:#2873b8;--f-soft:#17304c;--f-head:#e6edf5;--f-rail:#091a2e;--bg:#0d1520;--paper:#0d1520;--panel:#152131;--card:#152131;--surface:#152131;--sheet:#152131;--surface-2:#1a283a;--sheet-2:#1a283a;--line:#28374a;--border:#28374a;--rule:#28374a;--rule-soft:#28374a;--border-strong:#28374a;--line-2:#28374a;--text:#e6edf5;--ink:#e6edf5;--text-2:#b9c7d6;--ink2:#b9c7d6;--ink-mid:#b9c7d6;--body:#b9c7d6;--muted:#9db0c5;--mute:#9db0c5;--text-3:#9db0c5;--ink-dim:#9db0c5;--text-muted:#9db0c5;--accent:#7db8ee;--blue:#7db8ee;--acc:#7db8ee;--teal:#7db8ee;--accent-2:#7db8ee;--accent-strong:#7db8ee;--teal-ink:#7db8ee;--brand:#7db8ee;--brand-2:#7db8ee;--bid:#7db8ee;--lease:#7db8ee;--accent-soft:#17304c;--soft:#17304c;--blue-light:#17304c;--teal-soft:#17304c;--brand-soft:#17304c;--blue-bg:#17304c;--bid-soft:#17304c;--shadow:0 1px 4px rgba(16,36,64,0.4);--radius:6px}
+body{background:var(--f-bg)!important;background-image:none!important;color:var(--f-text)}
+.rail{position:fixed;inset:0 auto 0 0;width:200px;z-index:25;background:var(--f-rail);display:flex;flex-direction:column;overflow:hidden auto;font-size:14px;line-height:1.4}
+.rail__b{padding:22px 20px 20px;color:#fff;white-space:nowrap}.rail__b b{display:block;font-size:16px;font-weight:700}.rail__b span{font-size:12px;color:#a9c3de}
+.rail a{display:flex;align-items:center;gap:12px;padding:11px 20px;color:#d5e3f1;text-decoration:none;white-space:nowrap;font-weight:500}
+.rail a:hover{background:rgba(255,255,255,.09);color:#fff}.rail a.on{background:var(--f-bg);box-shadow:inset 4px 0 0 #24b8c6;color:var(--f-acc);font-weight:700}
+.rail a:focus-visible,.rail button:focus-visible{outline:2px solid #8cc4ee;outline-offset:-2px}
+.rail svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rail button{margin-top:auto;flex:none;height:44px;border:0;border-radius:0;background:rgba(255,255,255,.08);color:#d5e3f1;cursor:pointer;display:grid;place-items:center}
+body{padding-left:200px}
+body.slim{padding-left:60px}.slim .rail{width:60px}.slim .rail a{padding-inline:20px}.slim .rail a span,.slim .rail__b{visibility:hidden}.slim .rail__b{padding-inline:0}.slim .rail button svg{transform:rotate(180deg)}
+body.norail,body.board-mode{padding-left:0}.norail .rail,.board-mode .rail{display:none}
+@media (max-width:1023px){body,body.slim{padding-left:0}.rail{display:none}}
+@media print{body,body.slim{padding-left:0!important}.rail{display:none!important}}
+header{box-shadow:none}header h1{color:inherit!important}h1,h2{color:var(--f-head)}h1 em{background:none!important;-webkit-text-fill-color:currentColor;color:var(--f-acc)!important}.btn{border-radius:999px}.card,.panel,.facts{border-radius:6px}
+</style>
 </head>
 <body>
+<!-- 화면 구성 참고: "SCM(Supply Chain Management)" by Mathias Abdissa Mengesha, figma.com/community/file/1354682817335330954, CC BY 4.0 — 색과 구성을 FITI 에 맞게 바꿈 -->
+<nav class="rail" id="rail" aria-label="시스템 메뉴">
+<div class="rail__b"><b>전략구매팀</b><span>사업지원본부</span></div>
+<a href="https://fiti-procurement-portal.vercel.app/" title="업무포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>업무포털</span></a>
+<a href="https://procurement-dash-board.vercel.app/" class="on" aria-current="page" title="구매현황"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>구매현황</span></a>
+<a href="https://flower-delivery-dashboard-nu.vercel.app/" title="화환 배송"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14v7M12 9.5a2 2 0 1 0 0 .01M12 7.5C9 2 6 7 10 9.500C4 9 6 15 11 11.500M12 7.500C15 2 18 7 14 9.500C20 9 18 15 13 11.500"/></svg><span>화환 배송</span></a>
+<a href="https://housing-ruddy.vercel.app/" title="사택 임차"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><span>사택 임차</span></a>
+<a href="https://lease-asset.vercel.app/" title="임차관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>임차관리</span></a>
+<a href="https://price-sand.vercel.app/" title="가격검색"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M16 16l4 4"/></svg><span>가격검색</span></a>
+<a href="https://boxhero-fiti.vercel.app/" title="재고관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>재고관리</span></a>
+<a href="https://intern-study.vercel.app/" title="업무 매뉴얼"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6"/></svg><span>업무 매뉴얼</span></a>
+<a href="https://fiti-dept-portal.vercel.app/" title="수요부서 포털"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6M3 20c0-4 2-6 6-6s6 2 6 6M16 6a3 3 0 0 1 0 5M18 14c2 1 3 3 3 6"/></svg><span>수요부서 포털</span></a>
+<a href="https://biportal-fiti.vercel.app/" title="BI 대시보드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8M4 21h16"/></svg><span>BI 대시보드</span></a>
+<button type="button" id="railBtn" aria-label="메뉴 접기 · 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+</nav>
+<script>(function(){var b=document.body,K='fiti.rail',v=null;try{v=localStorage.getItem(K);
+/* 수요부서 포털에서 넘어온 사람에게는 내부 시스템 메뉴를 보이지 않음 */
+if(/[?&]from=dept/.test(location.search)||sessionStorage.getItem('fiti.portalBack'))b.classList.add('norail')}catch(e){}
+if(v?v==='0':false)b.classList.add('slim');
+document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('slim');try{localStorage.setItem(K,s?'0':'1')}catch(e){}window.dispatchEvent(new Event('resize'))}})()</script>
+
 <header>
   <div>
     <h1>팀별 매출 대비 구매</h1>
