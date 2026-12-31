@@ -303,6 +303,12 @@ header [class*="text-amber"],header [class*="text-yellow"],header #saveBadge,hea
 #section-donut .section-content>div{height:300px}
 @media(max-width:640px){.card:has(>div.items-start+h3)>div.items-start>div:has(>i.fa-solid:only-child){width:34px!important;height:34px!important;font-size:14px}.card:has(>div.items-start+h3){grid-template-columns:34px minmax(0,1fr);column-gap:9px;padding:14px 12px!important}.card>div.items-start>div:has(>i){width:34px!important;height:34px!important;font-size:14px}.card>div.items-start+h3{font-size:16px!important}
 .card:has(>div.items-start+h3)>div.flex:not(.items-start){flex-wrap:wrap;gap:4px}#section-donut .section-content>div{height:380px}#section-burndown canvas,#section-trend canvas{min-height:0}.section-toggle-btn{align-items:flex-start;gap:8px}.section-toggle-btn .bg-slate-100{display:none}}
+.spend{padding:16px 18px!important}.spend .hidden{display:none!important}.spend__h{display:flex;align-items:center;gap:10px;margin:0 0 8px}.spend__h+.spend__s{margin-bottom:14px}.spend__s:last-child{margin-bottom:0}.spend__h h3{font-size:16px;font-weight:700;color:var(--f-head)}
+#spendClear{border:1px solid var(--f-acc);color:var(--f-acc);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}.spend__s{overflow-x:auto}.spend__d{max-height:340px;overflow-y:auto}
+.spend table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.spend th,.spend td{border-bottom:1px solid var(--f-line);padding:4px 6px;text-align:right;white-space:nowrap}.spend th:first-child{text-align:left;position:sticky;left:0;background:#fff}.spend thead th{color:var(--f-mid);font-size:13px;font-weight:600;padding:8px;background:#fff}.spend__d thead th{position:sticky;top:0;z-index:1}.spend__d thead th:first-child{z-index:2}
+.spend tbody th{font-weight:600;color:var(--f-head)}.spend td button{width:100%;padding:5px 8px;border-radius:6px;text-align:right;font-weight:600;color:var(--f-head)}.spend td button:not(:disabled):hover{background:var(--f-soft)}.spend td button[aria-pressed=true]{background:var(--f-btn);color:#fff}.spend td button[aria-pressed=true] small{color:#fff}
+.spend small{display:block;font-size:12px;font-weight:500;color:var(--f-mid)}.spend .none{color:#6b7787;font-weight:400}.spend .tot{background:var(--f-soft2);font-weight:700}.spend__d td{padding:8px 14px}.spend__d th button{color:var(--f-acc);font-weight:600;padding:4px 0;text-align:left}
+.card:has(>div.items-start+h3){container-type:inline-size}.card>div.items-start+h3,.card>div.items-start+#kpi-amt{font-size:clamp(13px,calc(13.4cqw - 7px),23px)!important}
 </style>
 </head>
 <body class="text-slate-800">
@@ -349,7 +355,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 <!-- 로고 제거 — FITI 로고는 업무포털에만 둡니다 (2026-09-19) -->
                 <div>
                     <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight line-clamp-1">FITI시험연구원 구매현황</h1>
-                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 1222-A</p>
+                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 1231-A</p>
                 </div>
             </div>
 
@@ -531,6 +537,14 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 </div>
  
             </div>
+        </div>
+
+        <!-- 지출 한눈에: 무엇을 × 어떻게 -->
+        <div class="controls-area spend" id="spendBox">
+            <div class="spend__h"><h3 id="spendTitle">지출 한눈에</h3><button type="button" id="spendClear" class="hidden">선택 해제</button></div>
+            <div class="spend__s"><table id="spendTable"></table></div>
+            <div class="spend__h" id="spendDeptH"><h3>부서별 지출</h3></div>
+            <div class="spend__s spend__d"><table id="spendDept"></table></div>
         </div>
 
         <!-- KPI Cards -->
@@ -1529,6 +1543,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     clear: () => { currentCategory = 'All'; currentEquipKind = 'All'; elCategoryFilter.value = 'All'; updateDashboard(); }
                 });
             }
+            if (currentGroup !== 'All' || currentMethod !== 'All') {
+                badges.push({
+                    label: [currentGroup, currentMethod].filter(v => v !== 'All').join(' · '),
+                    clear: () => { currentGroup = currentMethod = 'All'; updateDashboard(); }
+                });
+            }
             if (currentProcurement !== 'All') {
                 badges.push({
                     label: currentProcurement,
@@ -1643,6 +1663,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             if (EQUIP_SUBS.includes(scope)) {
                 return d.category === '공기구비품' && equipKind(d.item) === scope;
             }
+            if (scope === '소모품') return d.category === scope && groupOf(d) === '시험소모품류';
             return d.category === scope;
         }
         function inBudgetScope(d) {
@@ -1650,6 +1671,85 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             if (budgetScope === SCOPE_WIDE) return SUPPLY_WIDE.some(s => matchesScope(d, s));
             return matchesScope(d, budgetScope);
         }
+
+        /* ── 큰 구분(무엇을) × 방법(어떻게) — 2026-12-31 ──
+           구매구분은 빈 칸이 많고 시험기기가 「소모품」으로 적힌 건도 있어
+           구매업무(그룹웨어 메뉴) · 품목코드 · 품목명을 같이 봅니다. 규칙은 여기 한 곳뿐입니다. */
+        const GROUPS = ['시험소모품류', '시험기기', '수리·교정', '일반구매'];
+        const METHODS = ['수의계약', '단가계약', '입찰', '사업비', '사업비 입찰'];
+        const RE_EQUIP = /시험기기|시험기(?!관)|시험장비|시험\s*시스템|평가\s*시스템|검증시스템|평가 장비|분석기|분석장비|분광기|현미경|측정장비|측정기|크로마토|동정기|항온항습기|챔버|LC-MS|GC-MS|ICP/i;
+        const RE_NOT_EQUIP = /공사|용역|임대|소프트웨어|수수료|소모품|부속품|지그|선반|유리판|원자재|Jaw Face|스테이지|표준물|표준시편|외부밸리데이션/i;
+        let currentGroup = 'All', currentMethod = 'All';
+        function groupOf(d) {
+            const job = String(d.job || ''), item = String(d.item || ''), cat = d.category;
+            if (/시험기기수리|개조/.test(job) || cat === '수리' || cat === '교정' || /수리요청/.test(item) ||
+                (cat === '공기구비품' && equipKind(item) === '교정')) return '수리·교정';
+            const coop = /구매협조/.test(job);
+            if (/^B[A-Z]{3}$/.test(d.itemCode || '') ||
+                ((coop || !job) && cat === '공기구비품' && equipKind(item) === '시험기기' && !RE_NOT_EQUIP.test(item)) ||
+                (coop && RE_EQUIP.test(item) && !RE_NOT_EQUIP.test(item))) return '시험기기';
+            if (coop && /공사|용역/.test(item)) return '일반구매';
+            if (cat === '시약' || cat === '가스') return '시험소모품류';
+            if (cat === '인쇄물' || cat === '공기구비품' || coop || /일반|인쇄/.test(job) || d.procurementType === '입찰-일반구매요청') return '일반구매';
+            return '시험소모품류';
+        }
+        function methodOf(d) {
+            const p = String(d.procurementType || '');
+            const biz = p.includes('사업비'), bid = p.includes('입찰');
+            if (biz) return bid ? '사업비 입찰' : '사업비';
+            if (/단가계약/.test(d.job || '') || matchUnitContract(d.item)) return '단가계약';
+            return bid ? '입찰' : '수의계약';
+        }
+        function inGroup(d) {
+            return (currentGroup === 'All' || groupOf(d) === currentGroup) && (currentMethod === 'All' || methodOf(d) === currentMethod);
+        }
+        function pickSpend(g, m) {
+            const same = currentGroup === g && currentMethod === m;
+            currentGroup = same ? 'All' : g; currentMethod = same ? 'All' : m;
+            updateDashboard();
+        }
+        function pickDept(dept) {
+            currentDept = dept; elDeptFilter.value = dept; updateDashboard();
+        }
+        function won(n) {
+            if (!n) return '<span class="none">없음</span>';
+            const a = Math.abs(n);
+            const t = a >= 1e8 ? (n / 1e8).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '억'
+                    : a >= 1e4 ? Math.round(n / 1e4).toLocaleString('ko-KR') + '만' : n.toLocaleString('ko-KR') + '원';
+            return '<span title="' + n.toLocaleString('ko-KR') + '원">' + t + '</span>';
+        }
+        function renderSpend(rows) {
+            const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+            const sum = {}, cnt = {}, dept = {};
+            const add = (k, a) => { sum[k] = (sum[k] || 0) + a; cnt[k] = (cnt[k] || 0) + 1; };
+            rows.forEach(d => {
+                const g = groupOf(d), m = methodOf(d), a = d.amt || 0;
+                add(g + '|' + m, a); add(g + '|All', a); add('All|' + m, a); add('All|All', a);
+                const o = dept[d.dept] = dept[d.dept] || { all: 0, biz: 0 };
+                o[g] = (o[g] || 0) + a; o.all += a; if (m.startsWith('사업비')) o.biz += a;
+            });
+            const cell = (g, m) => {
+                const k = g + '|' + m, on = currentGroup === g && currentMethod === m && k !== 'All|All';
+                return '<td' + (g === 'All' || m === 'All' ? ' class="tot"' : '') + '><button type="button" aria-pressed="' + on + '" data-g="' + g + '" data-m="' + m + '"' + (cnt[k] ? '' : ' disabled') + '>' +
+                    won(sum[k]) + (cnt[k] ? '<small>' + cnt[k].toLocaleString('ko-KR') + '건</small>' : '') + '</button></td>';
+            };
+            const line = (g, name) => '<tr><th scope="row">' + name + '</th>' + METHODS.map(m => cell(g, m)).join('') + cell(g, 'All') + '</tr>';
+            document.getElementById('spendTitle').textContent = (currentDept === 'All' ? '전체 부서' : currentDept) + ' 지출 한눈에';
+            document.getElementById('spendTable').innerHTML = '<thead><tr><th>무엇을</th>' + METHODS.map(m => '<th>' + m + '</th>').join('') + '<th>합계</th></tr></thead><tbody>' +
+                GROUPS.map(g => line(g, g)).join('') + line('All', '합계') + '</tbody>';
+            document.getElementById('spendClear').classList.toggle('hidden', currentGroup === 'All' && currentMethod === 'All' && currentDept === 'All');
+            const list = Object.entries(dept).sort((a, b) => b[1].all - a[1].all), show = currentDept === 'All' && list.length > 0;
+            document.getElementById('spendDeptH').classList.toggle('hidden', !show);
+            document.getElementById('spendDept').parentNode.classList.toggle('hidden', !show);
+            if (show) document.getElementById('spendDept').innerHTML = '<thead><tr><th>부서</th>' + GROUPS.map(g => '<th>' + g + '</th>').join('') + '<th>합계</th><th>그중 사업비</th></tr></thead><tbody>' +
+                list.map(([n, o]) => '<tr><th scope="row"><button type="button" data-dept="' + esc(n) + '">' + esc(n) + '</button></th>' + GROUPS.map(g => '<td>' + won(o[g]) + '</td>').join('') + '<td class="tot">' + won(o.all) + '</td><td>' + won(o.biz) + '</td></tr>').join('') + '</tbody>';
+        }
+        document.getElementById('spendBox').addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return;
+            if (b.id === 'spendClear') { currentGroup = currentMethod = 'All'; pickDept('All'); }
+            else if (b.dataset.dept !== undefined) pickDept(b.dataset.dept);
+            else pickSpend(b.dataset.g, b.dataset.m);
+        });
 
         function setBudgetScope(value) {
             budgetScope = value;
@@ -1788,6 +1888,10 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
         // --- 누적 집행 추이 차트 ---
         let chartBurndown = null;
  
+        function lastDataMonth(year) {
+            const months = db.filter(d => getYearFromDate(d.date) >= year).map(d => getYearFromDate(d.date) > year ? 11 : parseInt(String(d.date).slice(5, 7), 10) - 1);
+            return months.reduce((a, b) => Math.max(a, b), 0);
+        }
         function updateBurndownChart() {
             const ctx = document.getElementById('burndownChart');
             if (!ctx) return;
@@ -1821,13 +1925,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 // 누적 합산
                 const cumulative = [];
                 let cum = 0;
-                const today = new Date();
-                const isCurrentYear = year === today.getFullYear();
-                const currentMonth = today.getMonth();
+                const lastMonth = lastDataMonth(year);
+                
  
                 monthlyAmts.forEach((amt, idx) => {
                     // 현재 연도는 현재 월까지만 표시
-                    if (isCurrentYear && idx > currentMonth) {
+                    if (idx > lastMonth) {
                         cumulative.push(null);
                     } else {
                         cum += amt;
@@ -2248,7 +2351,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             });
             
          elResetBtn.addEventListener('click', () => {
-                currentYear = 'All'; currentMonth = 'All'; currentCategory = 'All'; currentDept = 'All'; currentItemSearch = ''; currentProcurement = 'All'; currentUnitContract = false; currentEquipKind = 'All';
+                currentYear = 'All'; currentMonth = 'All'; currentCategory = 'All'; currentDept = 'All'; currentItemSearch = ''; currentProcurement = 'All'; currentUnitContract = false; currentEquipKind = 'All'; currentGroup = currentMethod = 'All';
                 { const m = document.getElementById('monthFilter'); if (m) m.value = 'All'; }
                 currentAmtMin = 0; currentAmtMax = 0;
                 elYearFilter.value = 'All'; elCategoryFilter.value = 'All'; elDeptFilter.value = 'All'; elItemSearch.value = ''; elProcurementFilter.value = 'All';
@@ -2711,7 +2814,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             // Re-populate filters based on NEW data
             populateFilters();
             currentYear = 'All'; elYearFilter.value = 'All';
-            currentCategory = 'All'; elCategoryFilter.value = 'All'; currentUnitContract = false; currentEquipKind = 'All';
+            currentCategory = 'All'; elCategoryFilter.value = 'All'; currentUnitContract = false; currentEquipKind = 'All'; currentGroup = currentMethod = 'All';
             currentDept = 'All'; elDeptFilter.value = 'All';
             currentProcurement = 'All'; elProcurementFilter.value = 'All';
             currentItemSearch = ''; elItemSearch.value = '';
@@ -2815,7 +2918,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             // 카드로 filteredData 를 세면 한 카드를 누르는 순간 나머지가 전부 0 으로 죽어
             // 다음에 어디를 눌러야 할지 알 수 없게 됩니다. 그래서 각 카드는
             // '자기 조건만 뺀' 집합으로 셉니다.
-            const baseScopeData = db.filter(d => {
+            const spendScope = db.filter(d => {
                 const searchLower = currentItemSearch.toLowerCase();
                 const matchesItem = d.item.toLowerCase().includes(searchLower);
                 const matchesCode = d.itemCode ? d.itemCode.toLowerCase().includes(searchLower) : false;
@@ -2833,6 +2936,8 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                        matchesAmtMin && matchesAmtMax;
             });
 
+            const baseScopeData = spendScope.filter(inGroup);
+
             const byCategory = (d) => {
                 if (currentCategory !== 'All' && d.category !== currentCategory) return false;
                 // 공기구비품을 셋으로 갈라 볼 때만 하위 구분을 더 봅니다.
@@ -2845,6 +2950,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             unitScopeData     = baseScopeData.filter(byCategory);    // 단가계약 카드용
             filteredData      = categoryScopeData.filter(byCategory);
 
+            renderSpend(spendScope.filter(byUnit).filter(byCategory));
             updateKPIs();
             updateCharts();
             updateTable();
@@ -3100,7 +3206,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 return y === targetYear && m <= thisMonth &&
                     (currentDept === 'All' || d.dept === currentDept) &&
                     (currentCategory === 'All' || d.category === currentCategory) &&
-                    (currentProcurement === 'All' || d.procurementType === currentProcurement) &&
+                    (currentProcurement === 'All' || d.procurementType === currentProcurement) && inGroup(d) &&
                     (!currentUnitContract || matchUnitContract(d.item)) &&
                     (currentAmtMin === 0 || (d.amt || 0) >= currentAmtMin) &&
                     (currentAmtMax === 0 || (d.amt || 0) <= currentAmtMax);
@@ -3114,7 +3220,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 return y === compareYear && m <= thisMonth &&
                     (currentDept === 'All' || d.dept === currentDept) &&
                     (currentCategory === 'All' || d.category === currentCategory) &&
-                    (currentProcurement === 'All' || d.procurementType === currentProcurement) &&
+                    (currentProcurement === 'All' || d.procurementType === currentProcurement) && inGroup(d) &&
                     (!currentUnitContract || matchUnitContract(d.item)) &&
                     (currentAmtMin === 0 || (d.amt || 0) >= currentAmtMin) &&
                     (currentAmtMax === 0 || (d.amt || 0) <= currentAmtMax);
@@ -3377,7 +3483,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 return d.itemCode && d.unitPrice > 0 &&
                     (currentCategory === 'All' || d.category === currentCategory) &&
                     (currentDept === 'All' || d.dept === currentDept) &&
-                    (currentProcurement === 'All' || d.procurementType === currentProcurement) &&
+                    (currentProcurement === 'All' || d.procurementType === currentProcurement) && inGroup(d) &&
                     (!currentUnitContract || matchUnitContract(d.item)) &&
                     (currentItemSearch === '' || matchesItem || matchesCode || matchesDept);
             });
@@ -3624,7 +3730,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 datasets.push({
                     type: 'line',
                     label: `${year}년 금액`,
-                    data: monthlyAmt,
+                    data: monthlyAmt.map((v, i) => i > lastDataMonth(year) ? null : v),
                     borderColor: color,
                     backgroundColor: color + '1A',
                     fill: false,
@@ -4658,6 +4764,8 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 '품목명': d.item,
                 '품목코드': d.itemCode || '',
                 '분류': d.category,
+                '큰 구분': groupOf(d),
+                '방법': methodOf(d),
                 '업무구분': d.procurementType,
                 '발주수량': d.qty,
                 '발주금액': d.amt
@@ -4705,6 +4813,8 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 '품목명': d.item,
                 '품목코드': d.itemCode || '',
                 '분류': d.category,
+                '큰 구분': groupOf(d),
+                '방법': methodOf(d),
                 '업무구분': d.procurementType,
                 '발주수량': d.qty,
                 '발주금액': d.amt
@@ -4729,6 +4839,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 { '항목': '연도', '내용': currentYear === 'All' ? '전체' : currentYear + '년' },
                 { '항목': '부서', '내용': currentDept === 'All' ? '전체' : currentDept },
                 { '항목': '분류', '내용': currentCategory === 'All' ? '전체' : currentCategory },
+                { '항목': '큰 구분 · 방법', '내용': [currentGroup, currentMethod].filter(v => v !== 'All').join(' · ') || '전체' },
                 { '항목': '업무구분', '내용': currentProcurement === 'All' ? '전체' : currentProcurement },
                 { '항목': '품목검색', '내용': currentItemSearch || '없음' },
                 { '항목': '━━━━━━━━', '내용': '[ KPI 요약 ]' },
@@ -4826,6 +4937,19 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 el.style.opacity = '1';
             }
 
+            function zip(obj) {
+                const s = new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('gzip'));
+                return new Response(s).arrayBuffer().then(function (buf) {
+                    const b = new Uint8Array(buf); let t = '';
+                    for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+                    return btoa(t);
+                });
+            }
+            function unzip(text) {
+                const b = Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); });
+                return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+            }
+
             function collect() {
                 const keys = {};
                 KEYS.forEach(function (k) {
@@ -4843,10 +4967,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 pushing = true;
                 badge('서버 저장 중…', 'busy');
 
-                fetch(API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ keys: keys, savedBy: '전략구매팀' })
+                zip(keys).then(function (gz) {
+                    return fetch(API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ gz: gz, savedBy: '전략구매팀' })
+                    });
                 })
                     .then(function (r) { return r.json(); })
                     .then(function (j) {
@@ -4885,13 +5011,16 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             }
 
             function boot(done) {
-                fetch(API, { cache: 'no-store' })
+                fetch(API + '?gz=1', { cache: 'no-store' })
                     .then(function (r) {
                         if (!r.ok) throw new Error(r.status);
                         return r.json();
                     })
                     .then(function (j) {
                         if (!j || j.success !== true) throw new Error('bad payload');
+                        return j.gz ? unzip(j.gz).then(function (k) { j.keys = k; return j; }) : j;
+                    })
+                    .then(function (j) {
                         enabled = true;
 
                         const keys = j.keys || {};

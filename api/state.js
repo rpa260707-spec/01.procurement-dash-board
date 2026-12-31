@@ -1,4 +1,5 @@
 import { put, get } from '@vercel/blob';
+import { gzipSync, gunzipSync } from 'node:zlib';
 /* Vercel Blob 자격 찾기
    Storage 를 연결할 때 접두사가 붙으면(`housing_STORE_ID`, `procurement_STORE_ID` …)
    기본 이름(BLOB_READ_WRITE_TOKEN)이 없어서 SDK 가 엉뚱한 자격으로 붙고 403 이 납니다.
@@ -105,10 +106,12 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const saved = await readPayload();
+      // 전체 이력은 Vercel 응답 한도(4.5MB)를 넘어 압축해서 보냅니다. Blob 에는 원문 그대로 둡니다(08 dept.js 가 읽음).
+      const gz = String(req.url || '').includes('gz=1');
 
       return res.status(200).json({
         success: true,
-        keys: saved.keys,
+        ...(gz ? { gz: gzipSync(JSON.stringify(saved.keys)).toString('base64') } : { keys: saved.keys }),
         savedAt: saved.savedAt,
         savedBy: saved.savedBy,
         saveVersion: saved.saveVersion
@@ -117,7 +120,11 @@ export default async function handler(req, res) {
 
     if (req.method === 'POST') {
       const body = req.body || {};
-      const incoming = (body && typeof body.keys === 'object' && body.keys) || {};
+      let incoming = (body && typeof body.keys === 'object' && body.keys) || {};
+      if (typeof body.gz === 'string') {
+        try { incoming = JSON.parse(gunzipSync(Buffer.from(body.gz, 'base64'), { maxOutputLength: 50e6 }).toString('utf8')) || {}; }
+        catch (e) { return res.status(400).json({ success: false, message: '자료를 읽지 못했습니다.' }); }
+      }
       const savedBy = String(body.savedBy || '').trim() || '(이름없음)';
 
       // 알고 있는 키만 받습니다. 값은 문자열(localStorage 원본)로 저장합니다.
