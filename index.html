@@ -355,7 +355,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 <!-- 로고 제거 — FITI 로고는 업무포털에만 둡니다 (2026-09-19) -->
                 <div>
                     <h1 class="text-sm sm:text-lg md:text-xl font-black tracking-tight line-clamp-1">FITI시험연구원 구매현황</h1>
-                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 1231-D</p>
+                    <p class="hidden sm:block text-[10px] md:text-[11px] text-slate-400 font-medium leading-none mt-0.5 whitespace-nowrap">사업지원본부 전략구매팀 · v1.1 · build 0101-A</p>
                 </div>
             </div>
 
@@ -1086,7 +1086,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
         </div> <!-- 통계 분석 섹션 grid Row 마감 -->
  
         <!-- Doughnut Charts Row -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6" id="section-donut">
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-6" id="section-donut">
             <!-- Procurement Share Chart -->
             <div class="card flex flex-col">
                 <div class="flex items-center justify-between mb-6 section-toggle-btn" onclick="toggleSection('donut')">
@@ -1097,8 +1097,26 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                     <span class="section-toggle-icon text-slate-400 text-sm"><i class="fa-solid fa-chevron-down"></i></span>
                 </div>
                 <div class="section-content" id="section-content-donut">
+                    <p class="text-sm text-slate-500 mb-2" id="procurementChart-sub"></p>
                     <div class="relative flex-grow flex justify-center items-center min-h-[200px] sm:min-h-[250px]">
                         <canvas id="procurementChart"></canvas>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Supply Share Chart -->
+            <div class="card flex flex-col">
+                <div class="flex items-center justify-between mb-6 section-toggle-btn" onclick="toggleSection('donut')">
+                    <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                        <span class="w-1 h-6 bg-purple-500 rounded-full"></span>
+                        소모품 구매 유형별 비율
+                    </h3>
+                    <span class="section-toggle-icon text-slate-400 text-sm"><i class="fa-solid fa-chevron-down"></i></span>
+                </div>
+                <div class="section-content" id="section-content-donut3">
+                    <p class="text-sm text-slate-500 mb-2" id="supplyChart-sub"></p>
+                    <div class="relative flex-grow flex justify-center items-center min-h-[200px] sm:min-h-[250px]">
+                        <canvas id="supplyChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -1922,7 +1940,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 if (!section) return;
  
                 const contentIds = {
-                    trend: ['trend'], donut: ['donut', 'donut2'],
+                    trend: ['trend'], donut: ['donut', 'donut2', 'donut3'],
                     pivot: ['pivot'], stats: ['stats', 'stats2'],
                     unitprice: ['unitprice'], snapshot: ['snapshot'],
                     detail: ['detail'], avgprice: ['avgprice'],
@@ -2275,7 +2293,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
         
         // Chart Instances
         let chartTrend = null;
-        let chartProcurement = null;
+        let chartProcurement = null, chartSupply = null;
         let chartDept = null;
 
         // Palette for consistency
@@ -3727,8 +3745,12 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
  
 
         function updateProcurementChart() {
+            chartProcurement = drawTypeChart('procurementChart', filteredData, chartProcurement, '전체');
+            chartSupply = drawTypeChart('supplyChart', filteredData.filter(d => groupOf(d) === '시험소모품류'), chartSupply, '시험소모품류');
+        }
+        function drawTypeChart(id, rows, old, name) {
             let privateAmt = 0, naraAmt = 0, cmarketAmt = 0, bidbizAmt = 0, bidgenAmt = 0, bizAmt = 0;
-            filteredData.forEach(d => {
+            rows.forEach(d => {
                 if (d.procurementType === '수의계약') privateAmt += (d.amt || 0);
                 else if (d.procurementType === '나라장터 입찰') naraAmt += (d.amt || 0);
                 else if (d.procurementType === '입찰-소모품') cmarketAmt += (d.amt || 0);
@@ -3737,15 +3759,17 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                 else if (d.procurementType === '사업비') bizAmt += (d.amt || 0);
             });
 
-            const total = privateAmt + naraAmt + cmarketAmt + bidbizAmt + bidgenAmt + bizAmt;
+            const total = privateAmt + cmarketAmt + bidbizAmt + bidgenAmt + bizAmt;
             const getPctStr = (amt) => total > 0 ? ` (${((amt / total) * 100).toFixed(1)}%)` : ' (0.0%)';
 
-            /* 금액이 0인 계약구분은 범례에서 뺍니다.
-               나라장터가 늘 0원인데도 「나라장터 입찰 (0.0%)」이 범례 한 줄을 차지했습니다.
-               분류 로직은 남겨 두었으니 나라장터 건이 들어오면 이 조각이 다시 나타납니다. */
-            const slices = [
+            document.getElementById(id + '-sub').textContent = rows.length ? name + ' ' + (total / 1e8).toFixed(1) + '억원' + (naraAmt ? ' (나라장터 ' + (naraAmt / 1e8).toFixed(1) + '억원 별도)' : '') : name + ' — 해당 자료 없음';
+            // 나라장터는 비율에서 빼고(사용자 지시 2027-01-01) 금액만 위에 적습니다. 금액이 0인 유형도 범례에서 뺍니다
+            const slices = id === 'supplyChart' ? [
+                { name: '수의계약-소모품', amt: privateAmt, color: '#0052a4' },
+                { name: '입찰-소모품', amt: cmarketAmt + bidgenAmt, color: '#24b8c6' },
+                { name: '사업비-소모품', amt: bizAmt + bidbizAmt, color: '#12808c' } // 사업비 입찰 포함
+            ].filter(s => s.amt > 0) : [
                 { name: '수의계약',          amt: privateAmt, color: '#0052a4' },
-                { name: '나라장터 입찰',     amt: naraAmt,    color: '#4f86c2' },
                 { name: '입찰-소모품',       amt: cmarketAmt, color: '#24b8c6' },
                 { name: '입찰-사업비',       amt: bidbizAmt,  color: '#a3afd0' },
                 { name: '입찰-일반구매요청', amt: bidgenAmt,  color: '#8fe0e6' },
@@ -3756,10 +3780,10 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             const data     = slices.map(s => s.amt);
             const bgColors = slices.map(s => s.color);
 
-            const ctx = document.getElementById('procurementChart').getContext('2d');
-            if (chartProcurement) chartProcurement.destroy();
+            const ctx = document.getElementById(id).getContext('2d');
+            if (old) old.destroy();
 
-            chartProcurement = new Chart(ctx, {
+            return new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: labels,
@@ -3773,7 +3797,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             position: NARROW ? 'bottom' : 'right', 
                             labels: { 
                                 boxWidth: 12, 
-                                font: { size: 12, family: 'Noto Sans KR', weight: 'bold' }, 
+                                font: { size: window.innerWidth < 1400 && !NARROW ? 11 : 12, family: 'Noto Sans KR', weight: 'bold' }, 
                                 padding: NARROW ? 10 : 14 
                             } 
                         },
@@ -3785,7 +3809,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
                             callbacks: {
                                 label: (c) => {
                                     const percentage = total > 0 ? ((c.raw / total) * 100).toFixed(1) + '%' : '0%';
-                                    const cleanLabel = c.label.split(' ')[0];
+                                    const cleanLabel = c.label.split(' (')[0];
                                     return ` ${cleanLabel}: ${fmt(c.raw)}원 (${percentage})`;
                                 }
                             }
@@ -4667,7 +4691,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             // 콘텐츠 div들 (같은 id 그룹)
             const contentIds = {
                 trend: ['trend'],
-                donut: ['donut', 'donut2'],
+                donut: ['donut', 'donut2', 'donut3'],
                 pivot: ['pivot'],
                 stats: ['stats', 'stats2'],
                 unitprice: ['unitprice'],
@@ -4697,7 +4721,7 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
             sectionIds.forEach(id => {
                 const contentIds = {
                     trend: ['trend'],
-                    donut: ['donut', 'donut2'],
+                    donut: ['donut', 'donut2', 'donut3'],
                     pivot: ['pivot'],
                     stats: ['stats', 'stats2'],
                     unitprice: ['unitprice'],
