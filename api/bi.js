@@ -24,9 +24,9 @@ const BLOB_OPT = (() => {
   return o;
 })();
 
-async function readSaved() {
+async function readSaved(name = FILE_NAME) {
   try {
-    const blob = await get(FILE_NAME, { access: 'private', ...BLOB_OPT });
+    const blob = await get(name, { access: 'private', ...BLOB_OPT });
     if (!blob || !blob.stream) return null;
     const text = await new Response(blob.stream).text();
     return text ? JSON.parse(text) : null;
@@ -54,6 +54,15 @@ function parseSum(text) {
   return rows;
 }
 
+// 날짜별 요약 (01-02) — 포털 「목표대비 실적」 날짜 선택용. 하루에 파일 하나라 서로 덮지 않습니다.
+const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+const dayFile = (d) => `bi-days/${d}.json`;
+async function putDay(asOf, biz, all) {
+  await put(dayFile(asOf), JSON.stringify({ asOf, biz, all }), {
+    access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, ...BLOB_OPT
+  });
+}
+
 // 업무포털(00)이 이 요약을 읽어 시세 줄에 보여 줍니다 — 그 주소에만 GET 을 엽니다 (12-01)
 const ALLOW = ['https://fiti-procurement-portal.vercel.app'];
 
@@ -64,11 +73,24 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   try {
     if (req.method === 'GET') {
+      const date = String((req.query && req.query.date) || '');   // ?date=YYYY-MM-DD → 그날 요약만. 없으면 summary: null
+      if (date) {
+        if (!isDay(date)) return res.status(400).json({ success: false, message: 'date 형식 오류' });
+        return res.status(200).json({ success: true, summary: await readSaved(dayFile(date)) });
+      }
       const s = await readSaved();
       return res.status(200).json({ success: true, ...(s || {}) });
     }
     if (req.method === 'POST') {
       const b = req.body || {};
+      // 지난 날짜 한꺼번에 (15.BI실적/bi_지난실적_올리기.js) — 날짜별 파일만 쓰고 최신 자료는 건드리지 않습니다.
+      if (Array.isArray(b.days)) {
+        if (b.days.length > 31) return res.status(400).json({ success: false, message: '한 번에 31일까지' });
+        const ok = b.days.map((d) => ({ asOf: String(d?.asOf || ''), biz: parseSum(d?.sumBiz), all: parseSum(d?.sumAll) }))
+          .filter((d) => isDay(d.asOf) && (d.biz.length || d.all.length));
+        await Promise.all(ok.map((d) => putDay(d.asOf, d.biz, d.all)));
+        return res.status(200).json({ success: true, saved: ok.length });
+      }
       const asOf = String(b.asOf || '');
       const text = String(b.text || '');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) return res.status(400).json({ success: false, message: 'asOf 형식 오류' });
@@ -85,6 +107,7 @@ export default async function handler(req, res) {
       await put(FILE_NAME, JSON.stringify(saved), {
         access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, ...BLOB_OPT
       });
+      if (biz.length || all.length) await putDay(asOf, biz, all);
       return res.status(200).json({ success: true, asOf, savedAt: saved.savedAt, lines: teamLines });
     }
     return res.status(405).json({ success: false });
